@@ -71,14 +71,12 @@
     .section-subtitle { max-width: 560px; margin: 9px 0 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
     .catalog-note { margin: 0; color: var(--muted); font-size: 15px; }
 
-    /* Toolbar Filter & Pencarian */
+    /* Navigasi Kategori & Pencarian Instan */
     .catalog-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 0 0 24px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
-    .category-filter { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,254,248,.75); color: #405044; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; transition: background .18s, color .18s, border-color .18s, transform .18s; }
-    .filter-btn:hover { transform: translateY(-1px); background: var(--paper); }
-    .filter-btn span { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #e8f0d8; color: var(--forest); font-size: 12px; transition: background .18s, color .18s; }
-    .filter-btn.is-active { background: var(--forest); border-color: var(--forest); color: #fffef6; }
-    .filter-btn.is-active span { background: var(--leaf); color: var(--forest); }
+    .category-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .category-nav a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,254,248,.75); color: #405044; text-decoration: none; font-size: 14px; font-weight: 800; transition: background .18s, border-color .18s, transform .18s; }
+    .category-nav a:hover { transform: translateY(-1px); background: var(--paper); border-color: var(--forest); }
+    .category-nav span { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #e8f0d8; color: var(--forest); font-size: 12px; }
 
     .search-box { position: relative; flex: 1 1 260px; max-width: 340px; }
     .search-box svg.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--muted); pointer-events: none; }
@@ -236,12 +234,11 @@
       </div>
 
       <div class="catalog-controls">
-        <div class="category-filter" role="group" aria-label="Filter kategori produk">
-          <button type="button" class="filter-btn is-active" data-filter="all">Semua <span>09</span></button>
-          <button type="button" class="filter-btn" data-filter="buah-fresh">Buah Fresh <span>02</span></button>
-          <button type="button" class="filter-btn" data-filter="menu-favorit">Menu Favorit <span>04</span></button>
-          <button type="button" class="filter-btn" data-filter="frozen">Frozen <span>03</span></button>
-        </div>
+        <nav class="category-nav" aria-label="Pilih kategori produk">
+          <a href="#buah-fresh">Buah Fresh <span>02</span></a>
+          <a href="#menu-favorit">Menu Favorit <span>04</span></a>
+          <a href="#frozen">Frozen <span>03</span></a>
+        </nav>
 
         <div class="search-box">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -390,7 +387,7 @@
 
       <div id="empty-state" class="empty-state" role="status">
         <p>Produk yang kamu cari tidak ditemukan.</p>
-        <button type="button" id="reset-filters" class="button">Tampilkan Semua Produk</button>
+        <button type="button" id="reset-search" class="button">Reset Pencarian</button>
       </div>
 
       <aside class="contact-strip" aria-label="Kontak WhatsApp Admin">
@@ -430,32 +427,25 @@
         tryNextExtension();
       });
 
-      // 2. Filter kategori & pencarian instan
-      const filterButtons = document.querySelectorAll(".filter-btn");
+      // 2. Pencarian instan (filter kategori tetap berupa link lompat ke bagian terkait)
       const searchInput = document.getElementById("product-search");
       const clearButton = document.getElementById("search-clear");
-      const resetButton = document.getElementById("reset-filters");
+      const resetButton = document.getElementById("reset-search");
       const sections = document.querySelectorAll(".menu-section");
       const cards = document.querySelectorAll(".product-card");
       const emptyState = document.getElementById("empty-state");
       const catalogStatus = document.getElementById("catalog-status");
 
-      let activeCategory = "all";
-
-      const applyFilters = () => {
+      const applySearch = () => {
         const query = searchInput.value.trim().toLowerCase();
         clearButton.classList.toggle("is-visible", query.length > 0);
 
         let totalVisible = 0;
 
         cards.forEach((card) => {
-          const category = card.dataset.category;
           const title = card.querySelector("h4")?.textContent.toLowerCase() || "";
           const desc = card.querySelector(".product-description")?.textContent.toLowerCase() || "";
-
-          const matchesCategory = activeCategory === "all" || category === activeCategory;
-          const matchesQuery = !query || title.includes(query) || desc.includes(query);
-          const isMatch = matchesCategory && matchesQuery;
+          const isMatch = !query || title.includes(query) || desc.includes(query);
 
           card.classList.toggle("is-hidden", !isMatch);
           if (isMatch) totalVisible++;
@@ -478,28 +468,18 @@
           : `Menampilkan ${totalVisible} produk`;
       };
 
-      filterButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filterButtons.forEach((b) => b.classList.remove("is-active"));
-          btn.classList.add("is-active");
-          activeCategory = btn.dataset.filter;
-          applyFilters();
-        });
-      });
-
-      searchInput.addEventListener("input", applyFilters);
+      searchInput.addEventListener("input", applySearch);
 
       clearButton.addEventListener("click", () => {
         searchInput.value = "";
-        applyFilters();
+        applySearch();
         searchInput.focus();
       });
 
       resetButton.addEventListener("click", () => {
         searchInput.value = "";
-        activeCategory = "all";
-        filterButtons.forEach((b) => b.classList.toggle("is-active", b.dataset.filter === "all"));
-        applyFilters();
+        applySearch();
+        searchInput.focus();
       });
     })();
   </script>
