@@ -99,9 +99,9 @@
     .product-card.is-hidden { display: none; }
     .product-card:hover { transform: translateY(-3px); box-shadow: 0 17px 36px rgba(27, 46, 33, .11); }
     .product-image { position: relative; display: grid; place-items: center; aspect-ratio: 1.3 / 1; overflow: hidden; background: linear-gradient(140deg, #e8ebd8, #f4efdc); }
-    .product-image img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; visibility: hidden; transition: opacity .25s; }
+    .product-image img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; visibility: hidden; transition: opacity .2s; }
     .product-image.has-image img { opacity: 1; visibility: visible; }
-    .product-placeholder { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; flex-direction: column; gap: 9px; padding: 14px; background: radial-gradient(circle at 50% 38%, rgba(255,255,255,.72) 0 17%, transparent 18%), linear-gradient(140deg, #e8ebd8, #f4efdc); color: #65715d; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transition: opacity .25s; }
+    .product-placeholder { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; flex-direction: column; gap: 9px; padding: 14px; background: radial-gradient(circle at 50% 38%, rgba(255,255,255,.72) 0 17%, transparent 18%), linear-gradient(140deg, #e8ebd8, #f4efdc); color: #65715d; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transition: opacity .2s; }
     .product-placeholder svg { width: 36px; height: 36px; opacity: .72; }
     .product-image.has-image .product-placeholder { opacity: 0; pointer-events: none; }
     .product-info { display: flex; flex: 1; flex-direction: column; padding: 15px 16px 16px; }
@@ -257,7 +257,7 @@
         </div>
         <div class="product-grid">
           <article class="product-card" data-category="buah-fresh">
-            <div class="product-image"><img data-image-key="buah-fresh-durian-lokal" alt="Durian lokal fresh" loading="lazy"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 5c5.9 2.3 9.6 6.5 10 12.7-2.2 5.1-5.5 7.7-10 7.7S8.2 22.8 6 17.7C6.4 11.5 10.1 7.3 16 5Z" stroke="currentColor" stroke-width="1.6"/><path d="M16 7v17M11.5 10.7l4.5 4 4.5-4M9.5 17l6.5 4.5 6.5-4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Foto segera hadir</span></div></div>
+            <div class="product-image"><img data-image-key="buah-fresh-durian-lokal" alt="Durian lokal fresh" decoding="async"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 5c5.9 2.3 9.6 6.5 10 12.7-2.2 5.1-5.5 7.7-10 7.7S8.2 22.8 6 17.7C6.4 11.5 10.1 7.3 16 5Z" stroke="currentColor" stroke-width="1.6"/><path d="M16 7v17M11.5 10.7l4.5 4 4.5-4M9.5 17l6.5 4.5 6.5-4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Foto segera hadir</span></div></div>
             <div class="product-info">
               <span class="product-tag">Buah fresh</span>
               <h4>Durian Lokal</h4>
@@ -269,7 +269,7 @@
             </div>
           </article>
           <article class="product-card" data-category="buah-fresh">
-            <div class="product-image"><img data-image-key="buah-fresh-durian-premium" alt="Durian premium fresh" loading="lazy"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 5c5.9 2.3 9.6 6.5 10 12.7-2.2 5.1-5.5 7.7-10 7.7S8.2 22.8 6 17.7C6.4 11.5 10.1 7.3 16 5Z" stroke="currentColor" stroke-width="1.6"/><path d="M16 7v17M11.5 10.7l4.5 4 4.5-4M9.5 17l6.5 4.5 6.5-4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Foto segera hadir</span></div></div>
+            <div class="product-image"><img data-image-key="buah-fresh-durian-premium" alt="Durian premium fresh" decoding="async"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 5c5.9 2.3 9.6 6.5 10 12.7-2.2 5.1-5.5 7.7-10 7.7S8.2 22.8 6 17.7C6.4 11.5 10.1 7.3 16 5Z" stroke="currentColor" stroke-width="1.6"/><path d="M16 7v17M11.5 10.7l4.5 4 4.5-4M9.5 17l6.5 4.5 6.5-4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Foto segera hadir</span></div></div>
             <div class="product-info">
               <span class="product-tag">Buah fresh</span>
               <h4>Durian Premium</h4>
@@ -290,7 +290,7 @@
         </div>
         <div class="product-grid">
           <article class="product-card" data-category="menu-favorit">
-            <div class="product-image"><img data-image-key="menu-favorit-ketan" alt="Ketan" loading="lazy"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 13h22l-2.2 12H7.2L5 13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 10c1.3-2 2.3-2 3.6 0 1.3-2 2.3-2 3.6 0 1.3-2 2.3-2 3.6 0 1.3-2 2.3-2 3.6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Foto segera hadir</span></div></div>
+            <div class="product-image"><img data-image-key="menu-favorit-ketan" alt="Ketan" decoding="async"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 13h22l-2.2 12H7.2L5 13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 10c1.3-2 2.3-2 3.6 0 1.3-2 2.3-2 3.6 0 1.3-2 2.3-2 3.6 0 1.3-2 2.3-2 3.6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Foto segera hadir</span></div></div>
             <div class="product-info">
               <span class="product-tag">Menu favorit</span>
               <h4>Ketan</h4>
@@ -302,7 +302,7 @@
             </div>
           </article>
           <article class="product-card" data-category="menu-favorit">
-            <div class="product-image"><img data-image-key="menu-favorit-ketan-fla-durian" alt="Ketan Fla durian" loading="lazy"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 13h22l-2.2 12H7.2L5 13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 10c1.3-2 2.3-2 3.6 0 1.3-2 2.3-2 3.6 0 1.3-2 2.3-2 3.6 0 1.3-2 2.3-2 3.6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Foto segera hadir</span></div></div>
+            <div class="product-image"><img data-image-key="menu-favorit-ketan-fla-durian" alt="Ketan Fla durian" decoding="async"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 13h22l-2.2 12H7.2L5 13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 10c1.3-2 2.3-2 3.6 0 1.3-2 2.3-2 3.6 0 1.3-2 2.3-2 3.6 0 1.3-2 2.3-2 3.6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Foto segera hadir</span></div></div>
             <div class="product-info">
               <span class="product-tag">Menu favorit</span>
               <h4>Ketan Fla Durian</h4>
@@ -314,7 +314,7 @@
             </div>
           </article>
           <article class="product-card" data-category="menu-favorit">
-            <div class="product-image"><img data-image-key="menu-favorit-es-durian" alt="Es durian" loading="lazy"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 11h16l-2 15H10L8 11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 8c0-1.8 2-2.2 2-4M17 8c0-1.8 2-2.2 2-4M12 16h.1M18 20h.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Foto segera hadir</span></div></div>
+            <div class="product-image"><img data-image-key="menu-favorit-es-durian" alt="Es durian" decoding="async"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 11h16l-2 15H10L8 11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 8c0-1.8 2-2.2 2-4M17 8c0-1.8 2-2.2 2-4M12 16h.1M18 20h.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Foto segera hadir</span></div></div>
             <div class="product-info">
               <span class="product-tag">Menu favorit</span>
               <h4>Es Durian</h4>
@@ -326,7 +326,7 @@
             </div>
           </article>
           <article class="product-card" data-category="menu-favorit">
-            <div class="product-image"><img data-image-key="menu-favorit-es-campur-durian" alt="Es campur durian" loading="lazy"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 11h16l-2 15H10L8 11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 8c0-1.8 2-2.2 2-4M17 8c0-1.8 2-2.2 2-4M12 16h.1M18 20h.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Foto segera hadir</span></div></div>
+            <div class="product-image"><img data-image-key="menu-favorit-es-campur-durian" alt="Es campur durian" decoding="async"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 11h16l-2 15H10L8 11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 8c0-1.8 2-2.2 2-4M17 8c0-1.8 2-2.2 2-4M12 16h.1M18 20h.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Foto segera hadir</span></div></div>
             <div class="product-info">
               <span class="product-tag">Menu favorit</span>
               <h4>Es Campur Durian</h4>
@@ -347,7 +347,7 @@
         </div>
         <div class="product-grid">
           <article class="product-card" data-category="frozen">
-            <div class="product-image"><img data-image-key="frozen-durian-premium" alt="Durian premium frozen" loading="lazy"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4v24M5.6 10l20.8 12M5.6 22l20.8-12M10 6l6 4 6-4M10 26l6-4 6 4M4 15l6 1-1-6M28 17l-6-1 1 6M4 17l6-1-1 6M28 15l-6 1 1-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Foto segera hadir</span></div></div>
+            <div class="product-image"><img data-image-key="frozen-durian-premium" alt="Durian premium frozen" decoding="async"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4v24M5.6 10l20.8 12M5.6 22l20.8-12M10 6l6 4 6-4M10 26l6-4 6 4M4 15l6 1-1-6M28 17l-6-1 1 6M4 17l6-1-1 6M28 15l-6 1 1-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Foto segera hadir</span></div></div>
             <div class="product-info">
               <span class="product-tag">Frozen</span>
               <h4>Durian Premium</h4>
@@ -359,7 +359,7 @@
             </div>
           </article>
           <article class="product-card" data-category="frozen">
-            <div class="product-image"><img data-image-key="frozen-durian-lokal" alt="Durian lokal frozen" loading="lazy"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4v24M5.6 10l20.8 12M5.6 22l20.8-12M10 6l6 4 6-4M10 26l6-4 6 4M4 15l6 1-1-6M28 17l-6-1 1 6M4 17l6-1-1 6M28 15l-6 1 1-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Foto segera hadir</span></div></div>
+            <div class="product-image"><img data-image-key="frozen-durian-lokal" alt="Durian lokal frozen" decoding="async"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4v24M5.6 10l20.8 12M5.6 22l20.8-12M10 6l6 4 6-4M10 26l6-4 6 4M4 15l6 1-1-6M28 17l-6-1 1 6M4 17l6-1-1 6M28 15l-6 1 1-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Foto segera hadir</span></div></div>
             <div class="product-info">
               <span class="product-tag">Frozen</span>
               <h4>Durian Lokal</h4>
@@ -371,7 +371,7 @@
             </div>
           </article>
           <article class="product-card" data-category="frozen">
-            <div class="product-image"><img data-image-key="frozen-daging-durian" alt="Daging durian frozen" loading="lazy"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4v24M5.6 10l20.8 12M5.6 22l20.8-12M10 6l6 4 6-4M10 26l6-4 6 4M4 15l6 1-1-6M28 17l-6-1 1 6M4 17l6-1-1 6M28 15l-6 1 1-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Foto segera hadir</span></div></div>
+            <div class="product-image"><img data-image-key="frozen-daging-durian" alt="Daging durian frozen" decoding="async"><div class="product-placeholder" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4v24M5.6 10l20.8 12M5.6 22l20.8-12M10 6l6 4 6-4M10 26l6-4 6 4M4 15l6 1-1-6M28 17l-6-1 1 6M4 17l6-1-1 6M28 15l-6 1 1-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Foto segera hadir</span></div></div>
             <div class="product-info">
               <span class="product-tag">Frozen</span>
               <h4>Daging Durian Tanpa Biji</h4>
@@ -402,32 +402,26 @@
 
   <script type="module">
     (() => {
-      // 1. Pemuatan gambar produk otomatis mengikuti base: '/durian/' dari Vite
-      const extensions = ["jpg", "jpeg", "png", "webp", "avif"];
+      // 1. Pemuatan gambar produk langsung ke .jpg mengikuti base: '/durian/' dari Vite
       const baseUrl = import.meta.env.BASE_URL;
 
       document.querySelectorAll("[data-image-key]").forEach((image) => {
         const container = image.closest(".product-image");
-        let extensionIndex = 0;
+        const src = `${baseUrl}assets/${image.dataset.imageKey}.jpg`;
 
-        const tryNextExtension = () => {
-          if (extensionIndex >= extensions.length) {
-            image.removeEventListener("error", tryNextExtension);
-            return;
-          }
-          image.src = `${baseUrl}assets/${image.dataset.imageKey}.${extensions[extensionIndex++]}`;
+        const showImage = () => {
+          container?.classList.add("has-image");
         };
 
-        image.addEventListener(
-          "load",
-          () => container?.classList.add("has-image"),
-          { once: true }
-        );
-        image.addEventListener("error", tryNextExtension);
-        tryNextExtension();
+        image.addEventListener("load", showImage, { once: true });
+        image.src = src;
+
+        if (image.complete && image.naturalWidth > 0) {
+          showImage();
+        }
       });
 
-      // 2. Pencarian instan (filter kategori tetap berupa link lompat ke bagian terkait)
+      // 2. Pencarian instan
       const searchInput = document.getElementById("product-search");
       const clearButton = document.getElementById("search-clear");
       const resetButton = document.getElementById("reset-search");
